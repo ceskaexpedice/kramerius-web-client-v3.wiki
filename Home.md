@@ -1,1 +1,1 @@
-Welcome to the kramerius-web-client-v3 wiki!
+Nový webový klient systému Kramerius.
