@@ -10,7 +10,7 @@ Sekce se na stránce vykreslují **v pořadí, ve kterém jsou v souboru**. Kdy�
 
 > Pokud soubor chybí, aplikace naběhne s minimálním výchozím setem čtyř sekcí:
 > - **`periodicals`** — vykreslí periodika z API,
-<img width="1199" height="458" alt="Screenshot 2026-04-09 at 10 23 43" src="https://github.com/user-attachments/assets/06865043-c88b-4e5e-b018-8608bd347bf7" />
+<img width="1199" alt="Screenshot 2026-04-09 at 10 23 43" src="https://github.com/user-attachments/assets/06865043-c88b-4e5e-b018-8608bd347bf7" />
 
 > - **`books`** — knihy z API,
 <img width="1199" height="444" alt="Screenshot 2026-04-09 at 10 25 06" src="https://github.com/user-attachments/assets/a95c940b-4ccc-4b81-a584-ba53c65c686a" />
