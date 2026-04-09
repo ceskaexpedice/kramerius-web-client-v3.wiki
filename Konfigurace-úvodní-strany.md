@@ -13,13 +13,13 @@ Sekce se na stránce vykreslují **v pořadí, ve kterém jsou v souboru**. Kdy�
 <img alt="Screenshot 2026-04-09 at 10 23 43" src="https://github.com/user-attachments/assets/06865043-c88b-4e5e-b018-8608bd347bf7" />
 
 > - **`books`** — knihy z API,
-<img width="1199" height="444" alt="Screenshot 2026-04-09 at 10 25 06" src="https://github.com/user-attachments/assets/a95c940b-4ccc-4b81-a584-ba53c65c686a" />
+<img alt="Screenshot 2026-04-09 at 10 25 06" src="https://github.com/user-attachments/assets/a95c940b-4ccc-4b81-a584-ba53c65c686a" />
 
 > - **`genres`** — žánry z API,
-<img width="1200" height="326" alt="Screenshot 2026-04-09 at 10 25 16" src="https://github.com/user-attachments/assets/65ffa896-e69f-4abb-99e0-06638cadd6b9" />
+<img alt="Screenshot 2026-04-09 at 10 25 16" src="https://github.com/user-attachments/assets/65ffa896-e69f-4abb-99e0-06638cadd6b9" />
 
 > - **`document-types`** — typy dokumentů z API.
-<img width="1198" height="295" alt="Screenshot 2026-04-09 at 10 25 23" src="https://github.com/user-attachments/assets/42e020ae-c612-4fdd-9c3c-1fa864991d78" />
+<img alt="Screenshot 2026-04-09 at 10 25 23" src="https://github.com/user-attachments/assets/42e020ae-c612-4fdd-9c3c-1fa864991d78" />
 
 ---
 
@@ -47,7 +47,7 @@ Sekce se na stránce vykreslují **v pořadí, ve kterém jsou v souboru**. Kdy�
 | `subtitle` | ne | Podnadpis / krátký popis (1–3 věty). Lokalizovaný text. Pokud chybí, nezobrazí se nic. |
 | `sections` | ano | Pole sekcí v pořadí vykreslení. Pokud je prázdné `[]`, stránka bude mít jen hero. |
 
-<img width="895" height="258" alt="Screenshot 2026-04-09 at 10 27 32" src="https://github.com/user-attachments/assets/6d2388b6-03d0-4e2b-add1-6b290411b02b" />
+<img alt="Screenshot 2026-04-09 at 10 27 32" src="https://github.com/user-attachments/assets/6d2388b6-03d0-4e2b-add1-6b290411b02b" />
 
 ---
 
@@ -112,7 +112,7 @@ Chipy s přednastavenými vyhledávacími dotazy. Zobrazují se v hero oblasti p
 ### Jak získat `filter` string
 Nejjednodušší způsob: otevřít stránku vyhledávání, nastavit požadované filtry v UI (rok od/do, licence, autor, typ dokumentu…), zkopírovat celou query část URL z adresního řádku (vše od `?` po konec) a vložit ji jako `filter`.
 
-<img width="756" height="117" alt="Screenshot 2026-04-09 at 10 26 35" src="https://github.com/user-attachments/assets/dc8c91c5-cfe8-4178-86a8-eba2fea6a5b0" />
+<img alt="Screenshot 2026-04-09 at 10 26 35" src="https://github.com/user-attachments/assets/dc8c91c5-cfe8-4178-86a8-eba2fea6a5b0" />
 
 ---
 
@@ -206,10 +206,10 @@ Pro obsah s UUID můžeš přidat i další pole — aplikace je sloučí s meta
 ### Co se stane, když dokument s daným UUID v backendu už neexistuje
 Tiše zmizí z karuselu. Není nutné ručně čistit konfiguraci při každém smazání, ale je dobré ji občas projít.
 
-<img width="1195" height="468" alt="Screenshot 2026-04-09 at 10 28 38" src="https://github.com/user-attachments/assets/9c8fcc56-68ab-4e1e-a6b4-415882031458" />
+<img alt="Screenshot 2026-04-09 at 10 28 38" src="https://github.com/user-attachments/assets/9c8fcc56-68ab-4e1e-a6b4-415882031458" />
 - Variant A - cardVariant: default
 
-<img width="1196" height="383" alt="Screenshot 2026-04-09 at 10 29 10" src="https://github.com/user-attachments/assets/3fed7997-b457-4f4a-96b1-4677bdf8a11a" />
+<img alt="Screenshot 2026-04-09 at 10 29 10" src="https://github.com/user-attachments/assets/3fed7997-b457-4f4a-96b1-4677bdf8a11a" />
 - Variant B - cardVariant: portrait
 
 ---
@@ -262,7 +262,7 @@ Grid dlaždic, kde každá je klikací odkaz s ikonou a popiskem. Používá se 
 | `type` | ne | Typ dokumentu — **určuje ikonu dlaždice**. Doporučené hodnoty odpovídají Kramerius modelům: `periodical`, `monograph`, `map`, `graphic`, `archive`, `manuscript`, `soundrecording`, `sheetmusic`, `convolute`, `collection`. Jiná hodnota nebo vynechání → žádná / výchozí ikona. |
 | `icon` | ne | Explicitní cesta nebo URL k ikoně. Přebije automatickou ikonu odvozenou z `type`. |
 
-<img width="1197" height="258" alt="Screenshot 2026-04-09 at 10 30 50" src="https://github.com/user-attachments/assets/8c334325-7638-408e-8953-41c808032459" />
+<img alt="Screenshot 2026-04-09 at 10 30 50" src="https://github.com/user-attachments/assets/8c334325-7638-408e-8953-41c808032459" />
 
 ---
 
