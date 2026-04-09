@@ -1,5 +1,7 @@
 # `config-homepage.json` — obsah domovské stránky
 
+Soubor: [config-homepage.json](https://cdk.test.trinera.cloud/local-config/mzk/config-homepage.json)
+
 Tento soubor definuje, co uživatel uvidí po otevření kořenové URL (`/`) — hlavní nadpis, podnadpis a pořadí sekcí (navrhované tagy, výběr dokumentů, dlaždice s kategoriemi…).
 
 Sekce se na stránce vykreslují **v pořadí, ve kterém jsou v souboru**. Když se položka v `sections[]` přesune, přesune se i na stránce.
