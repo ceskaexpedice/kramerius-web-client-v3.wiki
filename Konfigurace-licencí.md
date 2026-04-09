@@ -1,5 +1,7 @@
 # `config-licenses.json` — konfigurace licencí
 
+Soubor: [config-licenses.json](https://cdk.test.trinera.cloud/local-config/mzk/config-licenses.json)
+
 Tento soubor definuje, jaké licence (= režimy přístupu k dokumentu) knihovna rozpoznává a co uživatel smí s dokumentem dané licence dělat — stáhnout PDF, tisknout, kopírovat text, zobrazit metadata atd.
 
 Každý dokument v Krameriu má v metadatech přiřazenou jednu nebo více licencí. Tento soubor říká klientovi, jak licenci pojmenovat uživateli, jaké akce jsou povolené, a jestli se má zobrazit informační banner nebo vodoznak.
