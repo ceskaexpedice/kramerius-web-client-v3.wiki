@@ -332,4 +332,4 @@ Když se u těchto sekcí napíše `title`, `buttonText` nebo jiné pole, nic se
 ## Související
 
 - [`config-main.md`](config-main.md) — hlavní konfigurace
-- [`config-licenses.md`](config-licenses.md) — licence dokumentů
+- [licence dokumentů](https://github.com/ceskaexpedice/kramerius-web-client-v3/wiki/Konfigurace-%C3%BAvodn%C3%AD-strany)
