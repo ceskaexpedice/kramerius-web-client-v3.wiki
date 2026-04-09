@@ -348,5 +348,5 @@ Dva režimy — textový nebo obrázkový.
 
 ## Související
 
-- [`config-main.md`](config-main.md) — hlavní konfigurace
-- [`config-homepage.json — obsah domovské stránky`](https://github.com/ceskaexpedice/kramerius-web-client-v3/wiki/Konfigurace-%C3%BAvodn%C3%AD-strany) — domovská stránka
+- [`config-main.json — hlavní konfigurační soubor`](https://github.com/ceskaexpedice/kramerius-web-client-v3/wiki/Hlavn%C3%AD-konfigura%C4%8Dn%C3%AD-soubor)
+- [`config-homepage.json — obsah domovské stránky`](https://github.com/ceskaexpedice/kramerius-web-client-v3/wiki/Konfigurace-%C3%BAvodn%C3%AD-strany)
