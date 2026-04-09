@@ -1,1 +1,0 @@
-Nový webový klient systému Kramerius.
