@@ -60,7 +60,6 @@ Když chybí překlad pro zvolený jazyk, použije se fallback — jazyky se zko
     "sk": "Moravská zemská knižnica",
     "pl": "Morawska Biblioteka Krajowa"
   },
-  "baseUrl": "https://api.kramerius.mzk.cz",
   "contactEmail": "digitalniknihovna@mzk.cz",
   "logo": "/favicon.svg",
   "adminClientUrl": "https://admin.kramerius.mzk.cz"
@@ -71,7 +70,6 @@ Když chybí překlad pro zvolený jazyk, použije se fallback — jazyky se zko
 |---|---|---|
 | `code` | ano | Krátký kód knihovny (`mzk`, `cdk`, `knav`…). Musí odpovídat názvu adresáře pod `local-config/`. |
 | `name` | ano | Zobrazovaný název knihovny. Může být jeden řetězec, nebo lokalizovaný text. |
-| `baseUrl` | ano | Základní URL aplikace — používá se při generování sdílených odkazů. |
 | `contactEmail` | ano | Kontaktní e-mail zobrazovaný v patičce a na chybových stránkách. |
 | `logo` | ne | Cesta k logu knihovny. Obvykle `/favicon.svg` nebo cesta pod `local-config/{kód}/img/`. Když chybí, zobrazí se výchozí logo. |
 | `adminClientUrl` | ne | URL administrátorského rozhraní. Používá se jako cíl přesměrování z administrátorského dialogu do admin klienta. Když chybí, odkaz na admin rozhraní není dostupný. |
@@ -350,7 +348,6 @@ Nejmenší validní konfigurace — všechno ostatní se doplní z výchozích h
   "app": {
     "code": "demo",
     "name": "Demo Library",
-    "baseUrl": "https://demo.example.org",
     "contactEmail": "admin@example.org"
   },
   "api": {
