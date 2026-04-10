@@ -157,9 +157,9 @@ Volitelný anonymní identifikátor klienta, který se posílá do analytiky / b
   "keycloak": true,
   "mapSearch": true,
   "georef": true,
-  "ai": true,
+  "ai": false,
   "folders": true,
-  "librarySwitch": true
+  "librarySwitch": false
 }
 ```
 
@@ -170,11 +170,11 @@ Přepínače hlavních funkcí. Všechna pole jsou `true` / `false`.
 | `keycloak` | Přihlašování přes Keycloak (OAuth/OIDC). Když je `false`, uživatelský profil a oblíbené jsou skryté. | `true` |
 | `mapSearch` | Mapové vyhledávání dokumentů podle geografických souřadnic. Vyžaduje zapnutý `googleMaps`. | `true` |
 | `georef` | Zobrazení georeferencovaných map přímo v prohlížeči. | `true` |
-| `ai` | AI funkce v postranním panelu detailu dokumentu (shrnutí, překlady, doplňující informace). | `false` |
+| `ai` | AI funkce v postranním panelu detailu dokumentu (shrnutí, překlady, doplňující informace). | `true` |
 | `folders` | Uživatelské složky / oblíbené dokumenty. Vyžaduje zapnutý `keycloak`. | `true` |
-| `librarySwitch` | Přepínač knihoven v hlavičce. | `false` |
+| `librarySwitch` | Přepínač knihoven v hlavičce. | `true` |
 
-Když některé pole chybí, použije se výchozí hodnota z tabulky.
+Když některé pole chybí a celý blok `features` **není** v configu, použijí se výchozí hodnoty z tabulky. Pokud blok `features` **je** v configu, ale konkrétní pole v něm chybí, funkce bude **zapnuta** (`true`).
 
 ---
 
@@ -355,23 +355,11 @@ Nejmenší validní konfigurace — všechno ostatní se doplní z výchozích h
     "defaultLanguage": "cs",
     "fallbackLanguage": "en",
     "supportedLanguages": ["cs", "en"]
-  },
-  "features": {
-    "keycloak": false,
-    "mapSearch": false,
-    "georef": false,
-    "ai": false,
-    "folders": false,
-    "librarySwitch": false
-  },
-  "ui": { "cookiebar": true },
-  "viewer": {
-    "defaultMode": "single",
-    "availableModes": ["book", "single"],
-    "rememberLastMode": true
   }
 }
 ```
+
+> **Poznámka:** Bloky `features`, `ui`, `viewer`, `integrations`, `search` a `pages` jsou volitelné. Když celý blok chybí, použijí se výchozí hodnoty (viz jednotlivé sekce výše). Merge probíhá na úrovni celého bloku — pokud blok uvedete pouze částečně, chybějící pole `features` se chovají jako `true` (funkce zapnuta). Pokud chcete funkci vypnout, musíte ji explicitně nastavit na `false`.
 
 ---
 
