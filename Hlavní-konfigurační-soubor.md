@@ -1,7 +1,5 @@
 # `config-main.json` — hlavní konfigurační soubor
 
-Soubor: [config-main.json](https://cdk.test.trinera.cloud/local-config/mzk/config-main.json)
-
 Hlavní konfigurační soubor klienta. Říká aplikaci, jak se jmenuje knihovna, kam se připojit, jaké funkce má zapnuté a jak vypadá prohlížeč dokumentů.
 
 Každá knihovní instance (MZK, KNAV, CDK…) má vlastní adresář pod `public/local-config/{kód-knihovny}/` a v něm svůj `config-main.json`.
@@ -368,7 +366,7 @@ Nejmenší validní konfigurace — všechno ostatní se doplní z výchozích h
   },
   "ui": { "cookiebar": true },
   "viewer": {
-    "defaultMode": "book",
+    "defaultMode": "single",
     "availableModes": ["book", "single"],
     "rememberLastMode": true
   }
