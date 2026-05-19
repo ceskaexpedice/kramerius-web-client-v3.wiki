@@ -1,45 +1,4 @@
-## Run for development
-
-```shell
-npm run start
-```
-
-Starts a local development server.
-
-Open in browser:
-
-```text
-http://localhost:4200/
-```
-
-The application will automatically reload when source files change.
-
-## Build & Run classic
-
-### Build
-
-Run the build:
-
-```shell
-npm run build
-```
-
-The build artifacts will be stored in the `dist/` directory.
-
-### Run
-
-To test the application you have just built, run:
-
-```shell
-npx serve dist/cdk-client/browser -l 8080
-```
-
-Open in browser:
-
-```text
-http://localhost:8080
-```
-
+Docker HUB: [[text](https://hub.docker.com/r/trinera/cdk-client)](https://hub.docker.com/r/trinera/cdk-client)
 ## Build & Run with Docker
 
 ### Build image
