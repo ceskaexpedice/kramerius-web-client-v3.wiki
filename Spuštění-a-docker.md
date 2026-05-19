@@ -1,4 +1,4 @@
-Docker HUB: [[text](https://hub.docker.com/r/trinera/cdk-client)](https://hub.docker.com/r/trinera/cdk-client)
+Docker HUB: [https://hub.docker.com/r/trinera/cdk-client](https://hub.docker.com/r/trinera/cdk-client)
 ## Build & Run with Docker
 
 ### Build image
