@@ -78,14 +78,6 @@ docker run -p 1234:80 \
   trinera/cdk-client:3.0.12
 ```
 
-#### Environment variables
-
-The container can be configured using environment variables:
-
-| Variable | Default | Description |
-|---|---:|---|
-| `APP_DEV_MODE` | `true` | Enables or disables development mode. |
-
 ## Run with Docker Compose
 
 Create a `docker-compose.yml` file:
