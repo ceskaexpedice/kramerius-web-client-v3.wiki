@@ -20,6 +20,7 @@ Každá knihovní instance (MZK, KNAV, CDK…) má vlastní adresář pod `publi
   "integrations": {},
   "features": {},
   "ui": {},
+  "export": {},
   "viewer": {},
   "search": {},
   "pages": []
@@ -79,7 +80,8 @@ Když chybí překlad pro zvolený jazyk, použije se fallback — jazyky se zko
 ```json
 "api": {
   "baseUrl": "https://api.kramerius.mzk.cz",
-  "citationUrl": "https://citace.ceskadigitalniknihovna.cz/api/v1"
+  "citationUrl": "https://citace.ceskadigitalniknihovna.cz/api/v1",
+  "georefUrl": "https://api.georeference.trinera.cloud/georefs/latest"
 }
 ```
 
@@ -87,6 +89,7 @@ Když chybí překlad pro zvolený jazyk, použije se fallback — jazyky se zko
 |---|---|---|
 | `baseUrl` | ano | Základní URL Kramerius API backendu. |
 | `citationUrl` | ne | URL citační služby. Používá se při generování citací dokumentů. Když chybí, použije se výchozí `https://citace.ceskadigitalniknihovna.cz/api/v1`. |
+| `georefUrl` | ne | Základní URL služby s georeferenčními anotacemi (Allmaps anotace). Aktivní jen když `features.georef: true`. Když chybí, georeferenční zobrazení se nikdy nenabídne. Výchozí `https://api.georeference.trinera.cloud/georefs/latest`. |
 
 ---
 
@@ -156,6 +159,7 @@ Volitelný anonymní identifikátor klienta, který se posílá do analytiky / b
 "features": {
   "keycloak": true,
   "mapSearch": true,
+  "mapProvider": "google",
   "georef": true,
   "ai": false,
   "folders": true,
@@ -168,8 +172,9 @@ Přepínače hlavních funkcí. Všechna pole jsou `true` / `false`.
 | Pole | Co zapíná | Výchozí |
 |---|---|---|
 | `keycloak` | Přihlašování přes Keycloak (OAuth/OIDC). Když je `false`, uživatelský profil a oblíbené jsou skryté. | `true` |
-| `mapSearch` | Mapové vyhledávání dokumentů podle geografických souřadnic. Vyžaduje zapnutý `googleMaps`. | `true` |
-| `georef` | Zobrazení georeferencovaných map přímo v prohlížeči. | `true` |
+| `mapSearch` | Mapové vyhledávání dokumentů podle geografických souřadnic. Při `mapProvider: "google"` vyžaduje zapnutý `googleMaps`. | `true` |
+| `mapProvider` | Poskytovatel podkladové mapy pro mapové vyhledávání. `"google"` = Google Maps (vyžaduje `integrations.googleMaps.apiKey`), `"allmaps"` = `@allmaps/viewer-lite` s OSM podkladem (bez API klíče). | `"google"` |
+| `georef` | Zobrazení georeferencovaných map přímo v prohlížeči. Pro funkční zobrazení musí být zároveň vyplněné `api.georefUrl`. Když je `false`, tlačítko „Zobrazení na mapě“ se v detailu dokumentu vůbec nenabízí. | `true` |
 | `ai` | AI funkce v postranním panelu detailu dokumentu (shrnutí, překlady, doplňující informace). | `true` |
 | `folders` | Uživatelské složky / oblíbené dokumenty. Vyžaduje zapnutý `keycloak`. | `true` |
 | `librarySwitch` | Přepínač knihoven v hlavičce. | `true` |
@@ -189,6 +194,36 @@ Když některé pole chybí a celý blok `features` **není** v configu, použij
 | Pole | Povinné | Popis | Výchozí |
 |---|---|---|---|
 | `cookiebar` | ne | Zda zobrazit cookie lištu při první návštěvě. | `true` |
+
+---
+
+## `export` — formáty exportu dokumentu
+
+Přepínače jednotlivých formátů v sekci „Export“ v postranním panelu detailu dokumentu. Když některý formát instance nenabízí (např. nechce EPUB), nastaví se na `false` a jeho dlaždice se v sekci exportu nezobrazí.
+
+```json
+"export": {
+  "print": true,
+  "jpeg": true,
+  "pdf": true,
+  "epub": true,
+  "txt": true,
+  "enrichWithAI": true
+}
+```
+
+| Pole | Co zapíná | Výchozí |
+|---|---|---------|
+| `print` | Tisk dokumentu (celý dokument / výběr stran). | `true`  |
+| `jpeg` | Export stránky jako JPEG (aktuální strana / výřez). | `true`  |
+| `pdf` | Export do PDF (celý dokument / výběr stran / odeslání e-mailem). | `true`  |
+| `epub` | Export do EPUB. | `true`  |
+| `txt` | Export do prostého textu (TXT). | `true`  |
+| `enrichWithAI` | Přepínač „obohatit pomocí AI“ v dialogu pro odeslání EPUB/TXT exportu e-mailem. Když je `false`, přepínač se v dialogu nezobrazí. Není to samostatný formát exportu — neovlivňuje skrytí záložky „Export“. | `true`  |
+
+Když se celý blok `export` vynechá, použijí se výchozí hodnoty z tabulky (`print`, `jpeg`, `pdf` zapnuté; `epub`, `txt` vypnuté). Když blok uvedete, ale některé pole vynecháte, doplní se z výchozích hodnot.
+
+> **Když jsou všechny formáty `false`, celá záložka „Export“ se v postranním panelu skryje.**
 
 ---
 
@@ -359,7 +394,7 @@ Nejmenší validní konfigurace — všechno ostatní se doplní z výchozích h
 }
 ```
 
-> **Poznámka:** Bloky `features`, `ui`, `viewer`, `integrations`, `search` a `pages` jsou volitelné. Když celý blok chybí, použijí se výchozí hodnoty (viz jednotlivé sekce výše). Merge probíhá na úrovni celého bloku — pokud blok uvedete pouze částečně, chybějící pole `features` se chovají jako `true` (funkce zapnuta). Pokud chcete funkci vypnout, musíte ji explicitně nastavit na `false`.
+> **Poznámka:** Bloky `features`, `ui`, `export`, `viewer`, `integrations`, `search` a `pages` jsou volitelné. Když celý blok chybí, použijí se výchozí hodnoty (viz jednotlivé sekce výše). Merge probíhá na úrovni celého bloku — pokud blok uvedete pouze částečně, chybějící pole `features` se chovají jako `true` (funkce zapnuta). Pokud chcete funkci vypnout, musíte ji explicitně nastavit na `false`.
 
 ---
 
