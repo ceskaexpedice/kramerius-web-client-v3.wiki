@@ -48,7 +48,6 @@ public/local-config/
 ├── config-homepage.json    # volitelný — obsah a pořadí sekcí domovské stránky
 ├── html/                   # volitelné — HTML stránky (O projektu, Podmínky, licence…)
 ├── img/                    # volitelné — obrázky (autoři, žánry, watermark…)
-└── libraries.json          # seznam knihoven pro interní přepínač (nechte být)
 ```
 
 Formát každého souboru je podrobně popsaný v [`docs/config/`](config/):
