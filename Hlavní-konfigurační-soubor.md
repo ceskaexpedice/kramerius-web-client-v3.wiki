@@ -70,7 +70,7 @@ Když chybí překlad pro zvolený jazyk, použije se fallback — jazyky se zko
 
 | Pole | Povinné | Popis |
 |---|---|---|
-| `code` | ano | Krátký kód knihovny (`mzk`, `cdk`, `knav`…). Slouží jako identita instance (IIIF, rozpoznání CDK agregátoru). |
+| `code` | ano | Krátký kód knihovny (`mzk`, `cdk`, `knav`…). Slouží jako identita instance. |
 | `name` | ano | Zobrazovaný název knihovny. Může být jeden řetězec, nebo lokalizovaný text. |
 | `contactEmail` | ano | Kontaktní e-mail zobrazovaný na chybových stránkách. |
 | `logo` | ne | Cesta k logu knihovny. Obvykle `/favicon.svg` nebo cesta pod `local-config/img/`. Když chybí, zobrazí se výchozí logo. |
