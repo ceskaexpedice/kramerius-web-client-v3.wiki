@@ -15,7 +15,7 @@ Tato wiki popisuje konfigurační soubory aplikace, jejich význam a způsob pou
   - návod popisuje, jak spustit klienta - webové rozhraní pro Kramerius
 
 ## Struktura konfigurace
-Konfigurační soubory se nacházejí v `public/local-config/{kód-knihovny}/`.
+Konfigurační soubory se nacházejí v `public/local-config/`.
 
 ## Pro koho je wiki určena
 - administrátorům knihovny
