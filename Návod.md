@@ -235,7 +235,8 @@ Chcete-li provozovat klienta nad **svým** Krameriem (kód `xy`), nemusíte upra
    }
    ```
 
-   Podrobnosti k jednotlivým polím jsou v [`docs/config/config-main.md`](config/config-main.md).
+   Podrobnosti k jednotlivým polím jsou v [`Hlavní konfigurační soubor
+`](https://github.com/ceskaexpedice/kramerius-web-client-v3/wiki/Hlavn%C3%AD-konfigura%C4%8Dn%C3%AD-soubor).
 
 2. **Volitelně přidejte** `config-licenses.json`, `config-homepage.json` a soubory
    v `html/` a `img/`. Když je vynecháte, použijí se výchozí hodnoty.
