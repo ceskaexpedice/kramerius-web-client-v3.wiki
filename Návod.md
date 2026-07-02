@@ -1,5 +1,3 @@
-# Návod: jak rozběhat CDK klienta
-
 Tento návod popisuje, jak spustit CDK klienta (webové rozhraní pro Kramerius) —
 buď přes Docker, nebo z naklonovaného projektu — a co musí udělat knihovna, která
 chce klienta provozovat nad **svým** Krameriem.
