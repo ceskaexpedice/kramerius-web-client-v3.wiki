@@ -4,7 +4,7 @@ chce klienta provozovat nad **svým** Krameriem.
 
 > **Klíčový princip.** Klient vždy běží jako **jedna konkrétní knihovna**. Veškeré
 > chování (název, logo, adresa backendu, funkce, licence, obsah domovské stránky…)
-> určují konfigurační soubory v adresáři [`public/local-config/`](../public/local-config/).
+> určují konfigurační soubory v adresáři [`public/local-config/`](https://github.com/ceskaexpedice/kramerius-web-client-v3/tree/main/public/local-config).
 > Tyto soubory se čtou **přímo z tohoto adresáře**. Kód knihovny se bere z pole `app.code` v `config-main.json`.
 >
 > Pokud `config-main.json` chybí nebo je neplatný, aplikace **nenaběhne** a zobrazí
