@@ -1,4 +1,4 @@
-Tento návod popisuje, jak spustit CDK klienta (webové rozhraní pro Kramerius) —
+Tento návod popisuje, jak spustit webové rozhraní pro Kramerius —
 buď přes Docker, nebo z naklonovaného projektu — a co musí udělat knihovna, která
 chce klienta provozovat nad **svým** Krameriem.
 
@@ -80,8 +80,7 @@ pole se doplní vestavěnými výchozími hodnotami.
 }
 ```
 
-- `app.code` — krátký kód knihovny. Slouží jako identita instance (IIIF, rozpoznání
-  CDK agregátoru). **Není** to název adresáře — adresář žádný není.
+- `app.code` — krátký kód knihovny. Slouží jako identita instance.
 - `api.baseUrl` — adresa Kramerius API backendu. Obvykle končí na `/search/api/client`.
   Toto je jediný zdroj připojení k backendu; klient nikdy neháduje adresu jinak.
 
