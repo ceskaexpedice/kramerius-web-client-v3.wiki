@@ -16,6 +16,7 @@ chce klienta provozovat nad **svým** Krameriem.
 
 - [Předpoklady](#předpoklady)
 - [Konfigurační soubory](#konfigurační-soubory)
+  - [Načítání konfigurace z API](#načítání-konfigurace-z-api-volitelné)
 - [Varianta A — spuštění přes Docker](#varianta-a--spuštění-přes-docker)
 - [Varianta B — spuštění z naklonovaného projektu](#varianta-b--spuštění-z-naklonovaného-projektu)
 - [Postup pro knihovnu XY](#postup-pro-knihovnu-xy)
@@ -58,6 +59,44 @@ Formát každého souboru je podrobně popsaný v [`docs/config/`](config/):
 
 **Povinný je pouze `config-main.json`.** Ostatní soubory a jednotlivá chybějící
 pole se doplní vestavěnými výchozími hodnotami.
+
+### Načítání konfigurace z API (volitelné)
+
+Trojici konfiguračních souborů (`config-main`, `config-licenses`,
+`config-homepage`) lze místo z `local-config/` načítat z Kramerius API přes
+endpointy `/ui-config/*`:
+
+| Lokální soubor | API endpoint |
+|---|---|
+| `config-main.json` | `{apiConfigBaseUrl}/ui-config/general` |
+| `config-licenses.json` | `{apiConfigBaseUrl}/ui-config/licenses` |
+| `config-homepage.json` | `{apiConfigBaseUrl}/ui-config/curator-lists` |
+
+API vrací **stejné tvary**, jaké očekává lokální loader, takže se nic
+netransformuje. Načítání z API se **zapíná nastavením `apiConfigBaseUrl`**
+(env proměnná `APP_API_CONFIG_BASE_URL` v Dockeru, viz níže; nebo
+`environment.ts` pro lokální vývoj) — žádný samostatný přepínač není. Prázdná
+hodnota → jen `local-config`, jako dřív.
+
+**Pravidla priority (lokální soubor vždy vyhrává, když existuje):**
+
+| API zapnuté | soubor v `local-config/` | použije se |
+|---|---|---|
+| ano | existuje | **lokální** (přepíše API) |
+| ano | chybí | **API** |
+| ne | existuje | **lokální** |
+| ne | chybí | nic → chyba (u `config-main` aplikace nenaběhne) |
+
+> **Force režim.** S `APP_FORCE_API_CONFIG=true` (resp. `forceApiConfig: true`
+> v `environment.ts`) se `local-config/` ignoruje úplně — konfigurace se čte
+> **jen z API**, i když lokální soubory existují. Priorita výše se neuplatní.
+> Vhodné pro nasazení, které `local-config/` JSON vůbec neobsahuje. Pokud API
+> pro `config-main` nic nevrátí, aplikace nenaběhne.
+
+Takže s prázdným `local-config/` (bez JSON souborů) a zapnutým API klient
+naběhne kompletně z API. **Adresu backendu si aplikace vezme z `api.baseUrl`
+uvnitř konfigurace vrácené z API** (endpoint `general`) — ne z proměnné
+`apiConfigBaseUrl`, ta určuje jen, odkud se čte samotná konfigurace.
 
 ### Minimální `config-main.json`
 
@@ -167,6 +206,10 @@ docker compose down       # zastaví
 | Proměnná | Výchozí | Popis |
 |---|---:|---|
 | `APP_DEV_MODE` | `true` | Zapíná/vypíná vývojový režim. |
+| `APP_API_CONFIG_BASE_URL` | — | Základní adresa API vč. verze, např. `https://.../search/api/client/v7.0`. Odkud se čtou `/ui-config/*`. **Nastavení této proměnné zapíná načítání z API** (žádný samostatný přepínač). Lokální soubor v `local-config/`, pokud existuje, má stále přednost. Prázdné → jen `local-config`. |
+| `APP_FORCE_API_CONFIG` | `false` | Načítá konfiguraci **výhradně** z API a `local-config/` úplně přeskočí (i když soubory existují). Pro nasazení bez `local-config`. Vyžaduje `APP_API_CONFIG_BASE_URL`. |
+
+> Viz [Načítání konfigurace z API](#načítání-konfigurace-z-api-volitelné).
 
 ---
 
@@ -245,10 +288,10 @@ Chcete-li provozovat klienta nad **svým** Krameriem (kód `xy`), nemusíte upra
    Bez správné adresy klient nenačte žádné dokumenty.
 
 4. **Nasaďte** jedním ze způsobů výše:
-   - **Docker:** namountujte svůj `local-config` přes volbu `-v` (nebo přes volume
-     v Compose). Viz [Varianta A](#varianta-a--spuštění-přes-docker).
-   - **Z projektu:** vložte soubory do `public/local-config/`, spusťte `npm run build`
-     a naservírujte `dist/cdk-client/browser/`. Viz [Varianta B](#varianta-b--spuštění-z-naklonovaného-projektu).
+  - **Docker:** namountujte svůj `local-config` přes volbu `-v` (nebo přes volume
+    v Compose). Viz [Varianta A](#varianta-a--spuštění-přes-docker).
+  - **Z projektu:** vložte soubory do `public/local-config/`, spusťte `npm run build`
+    a naservírujte `dist/cdk-client/browser/`. Viz [Varianta B](#varianta-b--spuštění-z-naklonovaného-projektu).
 
 5. **Ověřte**, že se konfigurace načetla — otevřete v prohlížeči:
 
